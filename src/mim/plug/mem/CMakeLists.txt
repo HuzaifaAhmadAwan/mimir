@@ -4,7 +4,10 @@ add_mim_plugin(mem
         mem.cpp
         normalizers.cpp
         phase/add_mem.cpp
+        phase/apply_schedule.cpp
         phase/free_locals.cpp
         phase/heap2stack.cpp
+        phase/ilp_instance.cpp
+        phase/rechain.cpp
         phase/seo.cpp
 )

@@ -133,6 +133,20 @@ axm add_mem: compile.Phase;
 ///
 axm free_locals: compile.Phase;
 ///
+/// ### ilp_instance
+///
+/// Emits the memory-chain instance of every external function for the ILP (see mim::plug::mem::phase::ILPInstance).
+/// Run right after `buffer.lower_ptr`.
+///
+axm ilp_instance: compile.Phase;
+///
+/// ### apply_schedule
+///
+/// Runs the mem ops of a function in the order the schedule file `-X mem:ilp-schedule=<file>` gives (see mim::plug::mem::phase::ApplySchedule).
+/// Run where `mem.ilp_instance` emitted the instance the schedule was computed from: right after `buffer.lower_ptr`.
+///
+axm apply_schedule: compile.Phase;
+///
 /// ### heap2stack
 ///
 /// Turns a small `mem.alloc` that does not escape its function into a `mem.slot` (see mim::plug::mem::phase::Heap2Stack).

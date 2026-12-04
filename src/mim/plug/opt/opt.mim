@@ -60,6 +60,12 @@ extern lam _default_compile (): compile.Phase =
         // buffer
         compile.named "buffer.lower_ptr",
 
+        // ilp
+        mem.apply_schedule,
+        mem.ilp_instance,
+
+
+
         // affine + cps
         compile.named "affine.lower_index",
         compile.named "cps.conv",

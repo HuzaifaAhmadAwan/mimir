@@ -4,8 +4,10 @@
 #include <mim/phase.h>
 
 #include "mim/plug/mem/phase/add_mem.h"
+#include "mim/plug/mem/phase/apply_schedule.h"
 #include "mim/plug/mem/phase/free_locals.h"
 #include "mim/plug/mem/phase/heap2stack.h"
+#include "mim/plug/mem/phase/ilp_instance.h"
 #include "mim/plug/mem/phase/seo.h"
 
 using namespace mim;
@@ -26,14 +28,26 @@ static void reg_phases(Flags2Phases& phases) {
     });
 
     // clang-format off
-    Phase::hook<mem::add_mem,     mem::phase::AddMem    >(phases);
-    Phase::hook<mem::free_locals, mem::phase::FreeLocals>(phases);
-    Phase::hook<mem::heap2stack,  mem::phase::Heap2Stack>(phases);
-    Phase::hook<mem::seo,         mem::phase::SEO       >(phases);
+    Phase::hook<mem::add_mem,        mem::phase::AddMem       >(phases);
+    Phase::hook<mem::apply_schedule, mem::phase::ApplySchedule>(phases);
+    Phase::hook<mem::free_locals,    mem::phase::FreeLocals   >(phases);
+    Phase::hook<mem::heap2stack,     mem::phase::Heap2Stack   >(phases);
+    Phase::hook<mem::ilp_instance,   mem::phase::ILPInstance  >(phases);
+    Phase::hook<mem::seo,            mem::phase::SEO          >(phases);
     // clang-format on
 }
+
+// clang-format off
+static constexpr PluginArg known_args[] = {
+    {"ilp-json=<file>", "`mem.ilp_instance` writes the ILP instance of every external function to `<file>`; several functions write `<stem>_<function><ext>` each."},
+    {"ilp-fn=<name>",   "With `ilp-json`, only the external function `<name>` (with or without its gid suffix) writes its instance, to `<file>` as given."},
+    {"ilp-schedule=<file>", "`mem.apply_schedule` runs the mem ops of the functions named in `<file>` in the order given there; a line per function: its name, then the positions of its mem ops in the new order."},
+};
+// clang-format on
 
 MIM_PLUGIN_ENTRY(mem) {
     plugin.register_normalizers = mem::register_normalizers;
     plugin.register_phases      = reg_phases;
+    plugin.args                 = known_args;
+    plugin.num_args             = std::size(known_args);
 }
