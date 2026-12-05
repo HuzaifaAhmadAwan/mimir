@@ -14,6 +14,7 @@
 
 #include "mim/flags.h"
 #include "mim/plugin.h"
+#include "mim/target.h"
 #include "mim/world.h"
 
 #include "mim/ast/tok.h"
@@ -183,9 +184,9 @@ public:
     /// @p name may be a bare name (`bar`), a path (`foo/bar`), or a path to the shared object itself.
     /// Its directory part - if any - is prepended to every Driver::plugin_paths() entry,
     /// where `libmim_<bar>.so` (`.dll` on Windows) is searched for.
-    /// A failure is reported at @p loc and bails.
+    /// A failure is reported at @p loc and returns 'false'.
     ///@{
-    void load(std::string_view name, Loc loc = {});
+    bool load(std::string_view name, Loc loc = {});
     /// Makes a Plugin linked into this binary available to Driver::load under @p name; see `cmake/Mim.cmake`.
     static void add_static_plugin(const char* name, Plugin (*get_plugin)());
     /// Bare plugin name of a possibly path-qualified @p name: `foo/libmim_bar.so` &rarr; `bar`.
@@ -212,6 +213,10 @@ public:
     const auto& phases() const { return phases_; }
     auto normalizer(flags_t flags) const { return fe::lookup(normalizers_, flags); }
     auto normalizer(plugin_t d, tag_t t, sub_t s) const { return normalizer(Annex::flags(d, t, s)); }
+    /// The Target of the one loaded native backend, if exactly one is loaded.
+    const Target* isa_target() const { return targets_.size() == 1 ? targets_.front().get() : nullptr; }
+    /// The Target of the one loaded native backend; errors at @p loc if there is none or more than one.
+    const Target& target(Loc loc = {});
     ///@}
 
     /// @name Plugin/Phase Arguments
@@ -251,9 +256,10 @@ private:
     Paths plugin_dirs_, import_dirs_, prefixes_;
     Flags2Phases phases_;
     Normalizers normalizers_;
+    fe::Vector<std::unique_ptr<const Target>> targets_;
     fe::StrMap<fe::Vector<std::string>> plugin_args_;
-    std::vector<std::pair<std::string, fe::View<PluginArg>>> known_args_;
-    std::vector<std::pair<std::string, fe::View<PluginEnv>>> known_envs_;
+    fe::Vector<std::pair<std::string, fe::View<PluginArg>>> known_args_;
+    fe::Vector<std::pair<std::string, fe::View<PluginEnv>>> known_envs_;
     Imports imports_;
     Keys keys_;
 };

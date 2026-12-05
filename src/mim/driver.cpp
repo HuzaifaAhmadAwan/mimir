@@ -1,13 +1,12 @@
 #include "mim/driver.h"
 
-#include <charconv>
 #include <cstring>
 
 #include <algorithm>
 #include <filesystem>
 #include <iostream>
 #include <optional>
-#include <stdexcept>
+#include <ranges>
 
 #include <fe/dl.h>
 #include <fe/sys.h>
@@ -133,13 +132,13 @@ void Driver::move_to_library(World& world) {
 
 void Driver::add_static_plugin(const char* name, Plugin (*get_plugin)()) { static_plugins()[name] = get_plugin; }
 
-void Driver::load(std::string_view spec, Loc loc) {
+bool Driver::load(std::string_view spec, Loc loc) {
     auto name = plugin_name(spec);
     log().i("💾 load plugin `{}`", spec);
 
     if (is_loaded(name)) {
         log().w("plugin `{}` already loaded", name);
-        return;
+        return true;
     }
 
     auto handle   = Plugin::Handle{nullptr, fe::dl::close};
@@ -172,17 +171,22 @@ void Driver::load(std::string_view spec, Loc loc) {
             dir = path.parent_path();
         if (!handle) dir = find(std::format("libmim_{}{}", name, ext), open);
 
-        if (!handle) error().e(loc, "cannot open plugin `{}`", spec).bail();
+        if (!handle) {
+            error().e(loc, "cannot open plugin `{}`", spec);
+            return false;
+        }
+
         get_info = reinterpret_cast<decltype(&mim_get_plugin)>(fe::dl::get(handle.get(), "mim_get_plugin"));
     }
 
     auto plugin = get_info();
     if (version() != plugin.version) {
-        if (!flags().force_load)
+        if (!flags().force_load) {
             error()
                 .e(loc, "plugin `{}` has version {} while MimIR has version {}", plugin.name, plugin.version, version())
-                .n("use `--force-load` to load it anyway")
-                .bail();
+                .n("use `--force-load` to load it anyway");
+            return false;
+        }
         std::println(std::cerr, "warning: plugin {} has version {} while MimIR has version {}", plugin.name,
                      plugin.version, version());
     }
@@ -192,8 +196,19 @@ void Driver::load(std::string_view spec, Loc loc) {
     if (auto reg = plugin.register_normalizers) reg(normalizers_);
     if (auto reg = plugin.register_phases)      reg(phases_);
     // clang-format on
+    if (plugin.target) targets_.emplace_back(plugin.target());
     if (plugin.args) known_args_.emplace_back(name, fe::View<PluginArg>(plugin.args, plugin.num_args));
     if (plugin.envs) known_envs_.emplace_back(name, fe::View<PluginEnv>(plugin.envs, plugin.num_envs));
+    return true;
+}
+
+const Target& Driver::target(Loc loc) {
+    if (auto target = isa_target()) return *target;
+    if (targets_.empty()) error().e(loc, "no native backend plugin is loaded").bail();
+    error()
+        .e(loc, "need exactly one native backend plugin, but {} are loaded",
+           fe::Join(targets_ | std::views::transform([](const auto& t) { return t->name(); }), ", "))
+        .bail();
 }
 
 void* Driver::get_fun_ptr(std::string_view plugin, const char* name) {
@@ -215,7 +230,7 @@ std::optional<nat_t> Driver::arg_nat(std::string_view plugin, std::string_view k
     if (!val) return {};
     auto n   = nat_t(0);
     auto end = val->data() + val->size();
-    if (auto [ptr, ec] = std::from_chars(val->data(), end, n); ec != std::errc() || ptr != end) {
+    if (auto [ptr, ec] = fe::from_chars(val->data(), end, n); ec != std::errc() || ptr != end) {
         log().w("ignoring `-X {}:{}={}`: not a number", plugin, key, *val);
         return {};
     }

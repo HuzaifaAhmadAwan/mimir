@@ -5,6 +5,7 @@ add_mim_plugin(mem
         normalizers.cpp
         phase/add_mem.cpp
         phase/apply_schedule.cpp
+        phase/sink_args.cpp
         phase/free_locals.cpp
         phase/heap2stack.cpp
         phase/ilp_instance.cpp

@@ -9,6 +9,7 @@
 #include "mim/plug/mem/phase/heap2stack.h"
 #include "mim/plug/mem/phase/ilp_instance.h"
 #include "mim/plug/mem/phase/seo.h"
+#include "mim/plug/mem/phase/sink_args.h"
 
 using namespace mim;
 using namespace mim::plug;
@@ -34,6 +35,7 @@ static void reg_phases(Flags2Phases& phases) {
     Phase::hook<mem::heap2stack,     mem::phase::Heap2Stack   >(phases);
     Phase::hook<mem::ilp_instance,   mem::phase::ILPInstance  >(phases);
     Phase::hook<mem::seo,            mem::phase::SEO          >(phases);
+    Phase::hook<mem::sink_args,   mem::phase::SinkArgs  >(phases);
     // clang-format on
 }
 

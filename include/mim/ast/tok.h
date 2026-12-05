@@ -8,6 +8,7 @@
 #include <fe/format.h>
 
 #include "mim/util/dbg.h"
+#include "mim/util/types.h"
 
 namespace mim {
 
@@ -29,9 +30,9 @@ namespace ast {
     m(Where,   L)       \
     m(Ins,     R)       \
     m(Inj,     R)       \
-    m(Union,   L)       \
     m(Arrow,   R)       \
     m(Pi,      N)       \
+    m(Fire,    R)       \
     m(Eq,      N)       \
     m(Rel,     N)       \
     m(Add,     L)       \
@@ -77,10 +78,12 @@ constexpr bool should_reduce(Prec curr, Prec op) { return is_rassoc(op) ? curr >
     m(K_Cn,     "Cn"    )             \
     m(K_Fn,     "Fn"    )             \
     m(K_I1,     "I1"    )             \
+    m(K_I2,     "I2"    )             \
+    m(K_I4,     "I4"    )             \
+    m(K_I8,     "I8"    )             \
     m(K_I16,    "I16"   )             \
     m(K_I32,    "I32"   )             \
     m(K_I64,    "I64"   )             \
-    m(K_I8,     "I8"    )             \
     m(K_Idx,    "Idx"   )             \
     m(K_Nat,    "Nat"   )             \
     m(K_Type,   "Type"  )             \
@@ -96,10 +99,12 @@ constexpr bool should_reduce(Prec curr, Prec op) { return is_rassoc(op) ? curr >
     m(K_fn,     "fn"    )             \
     m(K_fun,    "fun"   )             \
     m(K_i1,     "i1"    )             \
+    m(K_i2,     "i2"    )             \
+    m(K_i4,     "i4"    )             \
+    m(K_i8,     "i8"    )             \
     m(K_i16,    "i16"   )             \
     m(K_i32,    "i32"   )             \
     m(K_i64,    "i64"   )             \
-    m(K_i8,     "i8"    )             \
     m(K_import, "import")             \
     m(K_inj,    "inj"   )             \
     m(K_lam,    "lam"   )             \
@@ -114,8 +119,8 @@ constexpr bool should_reduce(Prec curr, Prec op) { return is_rassoc(op) ? curr >
     m(K_pub,    "pub"   )             \
     m(K_rec,    "rec"   )             \
     m(K_ret,    "ret"   )             \
+    m(K_rl,     "rl"    )             \
     m(K_rule,   "rule"  )             \
-    m(K_Rule,   "Rule"  )             \
     m(K_tt,     "tt"    )             \
     m(K_use,    "use"   )             \
     m(K_when,   "when"  )             \
@@ -152,6 +157,8 @@ constexpr auto Num_Keys = size_t(0) MIM_KEY(CODE);
     m(T_add,        "+")               \
     m(T_arrow_r,      "→")               \
     m(T_fat_arrow, "=>")               \
+    m(T_fire,       "▷")               \
+    m(T_leadsto,    "↝")               \
     m(T_assign,     "=")               \
     m(T_at,         "@")               \
     m(T_bot,        "⊥")               \
@@ -177,8 +184,8 @@ constexpr auto Num_Keys = size_t(0) MIM_KEY(CODE);
     m(T_shr,        ">>")              \
     m(T_star,       "*")               \
     m(T_sub,        "-")               \
-    m(T_union,      "∪")               \
     m(T_pipe,       "|")               \
+    m(T_hole,       "?")               \
 
 /// @name Prefix Operator Table
 /// X-macro listing all prefix operators as `m(tag, str)`; they all live at Prec::Prefix.
@@ -213,9 +220,10 @@ constexpr auto Num_Keys = size_t(0) MIM_KEY(CODE);
 /// These have a meaning of their own; InfixExpr::emit_ dispatches on the tag.
 #define MIM_INFIX_CORE(m)         \
     m(T_extract,  "#",   Extract) \
-    m(T_union,    "∪",   Union  ) \
     m(K_inj,      "inj", Inj    ) \
     m(T_arrow_r,  "→",   Arrow  ) \
+    m(T_leadsto,  "↝",   Arrow  ) \
+    m(T_fire,     "▷",   Fire   ) \
     m(T_arrow_l,  "←",   Ins    ) \
     m(T_at,       "@",   App    )
 
@@ -301,20 +309,19 @@ public:
         : loc_(loc)
         , tag_(Tag::L_c)
         , c_(c) {}
-    Tok(Loc loc, uint64_t u)
+    /// An `L_u` or - holding the two's complement of a negative number - an `L_s` literal.
+    Tok(Loc loc, Tag tag, mim::u128 u)
         : loc_(loc)
-        , tag_(Tag::L_u)
-        , u_(u) {}
-    Tok(Loc loc, int64_t s)
-        : loc_(loc)
-        , tag_(Tag::L_s)
-        , u_(std::bit_cast<uint64_t>(s)) {}
+        , tag_(tag)
+        , u_(u) {
+        assert(tag == Tag::L_u || tag == Tag::L_s);
+    }
     Tok(Loc loc, double d)
         : loc_(loc)
         , tag_(Tag::L_f)
-        , u_(std::bit_cast<uint64_t>(d)) {}
+        , u_(std::bit_cast<u64>(d)) {}
     /// @p size and @p val of an Idx literal; World::lit_idx makes a Lit of it at emit time.
-    Tok(Loc loc, uint64_t size, uint64_t val)
+    Tok(Loc loc, mim::u128 size, mim::u128 val)
         : loc_(loc)
         , tag_(Tag::L_i)
         , idx_{size, val} {}
@@ -333,9 +340,10 @@ public:
     Loc loc() const { return loc_; }
     explicit operator bool() const { return tag_ != Tag::Nil; }
     // clang-format off
-    std::pair<uint64_t, uint64_t> lit_i() const { assert(isa(Tag::L_i)); return {idx_.size, idx_.val}; }
+    std::pair<mim::u128, mim::u128> lit_i() const { assert(isa(Tag::L_i)); return {mim::u128(idx_.size), mim::u128(idx_.val)}; }
     char8_t    lit_c() const { assert(isa(Tag::L_c)); return c_;   }
-    uint64_t   lit_u() const { assert(isa(Tag::L_u ) || isa(Tag::L_s ) || isa(Tag::L_f  )); return u_;   }
+    mim::u128  lit_u() const { assert(isa(Tag::L_u ) || isa(Tag::L_s )); return mim::u128(u_);   }
+    f64        lit_f() const { assert(isa(Tag::L_f)); return std::bit_cast<f64>(u64(u_)); }
     Sym        sym()   const { assert(has_sym()); return sym_; }
     // clang-format on
     std::string str() const;
@@ -348,12 +356,17 @@ private:
     Tag tag_ = Tag::Nil;
     union {
         Sym sym_ = {};
-        uint64_t u_;
+        fe::UInt128 u_; // a native u128 would align a Tok to 16, which fe::Parser's anchor stack cannot hold on wasm32
         char8_t c_;
         struct {
-            uint64_t size, val;
+            fe::UInt128 size, val;
         } idx_;
     };
+
+    friend std::ostream& operator<<(std::ostream& os, Tok tok) {
+        if (tok.has_sym()) return os << tok.sym();
+        return os << Tok::tag2str(tok.tag());
+    }
 };
 
 } // namespace ast
