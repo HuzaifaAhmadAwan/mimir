@@ -6,6 +6,7 @@ namespace mim::plug::mem::phase {
 
 bool LateAllocs::analyze() {
     if (RWPhase::analyze()) return true;
+    if (!arg_value(args(), "late-allocs")) return false;
 
     size_t moved = 0;
     for (const auto& [lam, chain] : escape_.chains()) {
