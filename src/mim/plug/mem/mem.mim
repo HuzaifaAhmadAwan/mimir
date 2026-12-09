@@ -145,6 +145,14 @@ axm ilp_instance: compile.Phase;
 ///
 axm apply_schedule: compile.Phase;
 ///
+/// ### late_allocs
+///
+/// Moves every allocation of a memory chain right in front of the first op of that chain that uses its
+/// pointer - the counterpart of FreeLocals: free early, allocate late. A heuristic that needs no schedule: the order
+/// of all other ops stays as it is (`mem.apply_schedule` is the phase that changes it).
+///
+axm late_allocs: compile.Phase;
+///
 /// ### heap2stack
 ///
 /// Turns a small `mem.alloc` that does not escape its function into a `mem.slot` (see mim::plug::mem::phase::Heap2Stack).

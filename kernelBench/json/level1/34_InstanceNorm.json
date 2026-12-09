@@ -1,0 +1,31 @@
+{
+  "function": "mimir_graph_752351646de6a799_1088644",
+  "buffers": {
+    "_1088659": {"bytes": 262144, "escapes": true},
+    "_1088670": {"bytes": 262144, "escapes": false},
+    "_1088678": {"bytes": 256, "escapes": false},
+    "_1089235": {"bytes": 256, "escapes": false},
+    "_1089484": {"bytes": 4096, "escapes": false},
+    "_1089576": {"bytes": 4096, "escapes": false},
+    "_1090020": {"bytes": 32, "escapes": false},
+    "_1090100": {"bytes": 32, "escapes": false}
+  },
+  "ops": [
+    {"id": "_1088659", "kind": "alloc", "bufs": ["_1088659"], "chain": 0},
+    {"id": "_1088670", "kind": "alloc", "bufs": ["_1088670"], "chain": 1},
+    {"id": "_1088678", "kind": "alloc", "bufs": ["_1088678"], "chain": 2},
+    {"id": "_1089233", "kind": "call", "bufs": ["_1088678"], "writes": 1, "chain": 3, "outside": "R"},
+    {"id": "_1089235", "kind": "alloc", "bufs": ["_1089235"], "chain": 4},
+    {"id": "_1089479", "kind": "call", "bufs": ["_1089235", "_1088678"], "writes": 1, "uses": ["_1089233"], "chain": 5, "outside": "R"},
+    {"id": "_1089484", "kind": "alloc", "bufs": ["_1089484"], "chain": 6},
+    {"id": "_1089574", "kind": "call", "bufs": ["_1089484"], "writes": 1, "chain": 7},
+    {"id": "_1089576", "kind": "alloc", "bufs": ["_1089576"], "chain": 8},
+    {"id": "_1089626", "kind": "call", "bufs": ["_1089576"], "writes": 1, "chain": 9},
+    {"id": "_1090012", "kind": "call", "bufs": ["_1088670", "_1088678", "_1089235", "_1089484", "_1089576"], "writes": 1, "uses": ["_1089233", "_1089479", "_1089574", "_1089626"], "chain": 10, "outside": "R"},
+    {"id": "_1090020", "kind": "alloc", "bufs": ["_1090020"], "chain": 11},
+    {"id": "_1090098", "kind": "call", "bufs": ["_1090020"], "writes": 1, "chain": 12},
+    {"id": "_1090100", "kind": "alloc", "bufs": ["_1090100"], "chain": 13},
+    {"id": "_1090138", "kind": "call", "bufs": ["_1090100"], "writes": 1, "chain": 14},
+    {"id": "_1090564", "kind": "call", "bufs": ["_1088659", "_1088670", "_1090020", "_1090100"], "writes": 1, "uses": ["_1090012", "_1090098", "_1090138"], "chain": 15}
+  ]
+}

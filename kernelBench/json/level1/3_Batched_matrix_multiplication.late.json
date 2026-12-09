@@ -1,0 +1,10 @@
+{
+  "function": "mimir_graph_dc2f27a3631a9c77_1088412",
+  "buffers": {
+    "_1088427": {"bytes": 196608, "escapes": true}
+  },
+  "ops": [
+    {"id": "_1088427", "kind": "alloc", "bufs": ["_1088427"], "chain": 0},
+    {"id": "_1089290", "kind": "call", "bufs": ["_1088427"], "writes": 1, "temp": 512, "chain": 1, "outside": "R"}
+  ]
+}

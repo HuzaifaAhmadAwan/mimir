@@ -1,0 +1,82 @@
+plugin opt;
+plugin compile;
+plugin core;
+import compile;
+plugin mem;
+plugin math;
+plugin tensor;
+plugin tuple;
+plugin refly;
+plugin option;
+plugin vec;
+plugin cps;
+plugin affine;
+import mem;
+import core;
+plugin buffer;
+plugin btensor;
+import ll;
+plugin torch;
+plugin runtime;
+import helper;
+import tensor;
+import math;
+import affine;
+import runtime;
+import vec;
+import option;
+plugin ll;
+
+extern lam _compile (): compile.Phase =
+    compile.phases @ 32 ff (compile.phases @ 4 ff (compile.scalarize, compile.phases @ 2 tt (compile.beta_red, compile.eta_conv), compile.named @ 7 (109I8, 101I8, 109I8, 46I8, 115I8, 101I8, 111I8), compile.static_arg_opt), compile.named @ 17 (114I8, 101I8, 103I8, 101I8, 120I8, 46I8, 108I8, 111I8, 119I8, 101I8, 114I8, 95I8, 114I8, 101I8, 103I8, 101I8, 120I8), compile.named @ 17 (116I8, 111I8, 114I8, 99I8, 104I8, 46I8, 108I8, 111I8, 119I8, 101I8, 114I8, 95I8, 116I8, 111I8, 114I8, 99I8, 104I8), compile.phases @ 4 ff (compile.scalarize, compile.phases @ 2 tt (compile.beta_red, compile.eta_conv), compile.named @ 7 (109I8, 101I8, 109I8, 46I8, 115I8, 101I8, 111I8), compile.static_arg_opt), compile.named @ 19 (111I8, 112I8, 116I8, 105I8, 111I8, 110I8, 46I8, 108I8, 111I8, 119I8, 101I8, 114I8, 95I8, 111I8, 112I8, 116I8, 105I8, 111I8, 110I8), compile.cleanup, compile.named @ 14 (116I8, 101I8, 110I8, 115I8, 111I8, 114I8, 46I8, 114I8, 101I8, 97I8, 115I8, 115I8, 111I8, 99I8), compile.named @ 19 (116I8, 101I8, 110I8, 115I8, 111I8, 114I8, 46I8, 108I8, 111I8, 119I8, 101I8, 114I8, 95I8, 116I8, 101I8, 110I8, 115I8, 111I8, 114I8), compile.named @ 18 (116I8, 101I8, 110I8, 115I8, 111I8, 114I8, 46I8, 102I8, 117I8, 115I8, 101I8, 95I8, 116I8, 101I8, 110I8, 115I8, 111I8, 114I8), compile.named @ 19 (116I8, 101I8, 110I8, 115I8, 111I8, 114I8, 46I8, 108I8, 111I8, 119I8, 101I8, 114I8, 95I8, 116I8, 111I8, 95I8, 109I8, 101I8, 109I8), compile.named @ 11 (109I8, 101I8, 109I8, 46I8, 97I8, 100I8, 100I8, 95I8, 109I8, 101I8, 109I8), compile.named @ 24 (98I8, 116I8, 101I8, 110I8, 115I8, 111I8, 114I8, 46I8, 108I8, 111I8, 119I8, 101I8, 114I8, 95I8, 109I8, 97I8, 112I8, 95I8, 114I8, 101I8, 100I8, 117I8, 99I8, 101I8), compile.named @ 14 (103I8, 112I8, 117I8, 46I8, 109I8, 101I8, 109I8, 95I8, 99I8, 104I8, 101I8, 99I8, 107I8, 115I8), compile.named @ 13 (97I8, 117I8, 116I8, 111I8, 100I8, 105I8, 102I8, 102I8, 46I8, 101I8, 118I8, 97I8, 108I8), compile.named @ 18 (97I8, 117I8, 116I8, 111I8, 100I8, 105I8, 102I8, 102I8, 46I8, 122I8, 101I8, 114I8, 111I8, 95I8, 114I8, 101I8, 112I8, 108I8), compile.named @ 16 (98I8, 117I8, 102I8, 102I8, 101I8, 114I8, 46I8, 108I8, 111I8, 119I8, 101I8, 114I8, 95I8, 112I8, 116I8, 114I8), compile.named @ 15 (109I8, 101I8, 109I8, 46I8, 108I8, 97I8, 116I8, 101I8, 95I8, 97I8, 108I8, 108I8, 111I8, 99I8, 115I8), compile.named @ 18 (109I8, 101I8, 109I8, 46I8, 97I8, 112I8, 112I8, 108I8, 121I8, 95I8, 115I8, 99I8, 104I8, 101I8, 100I8, 117I8, 108I8, 101I8), compile.named @ 16 (109I8, 101I8, 109I8, 46I8, 105I8, 108I8, 112I8, 95I8, 105I8, 110I8, 115I8, 116I8, 97I8, 110I8, 99I8, 101I8), compile.named @ 18 (97I8, 102I8, 102I8, 105I8, 110I8, 101I8, 46I8, 108I8, 111I8, 119I8, 101I8, 114I8, 95I8, 105I8, 110I8, 100I8, 101I8, 120I8), compile.named @ 8 (99I8, 112I8, 115I8, 46I8, 99I8, 111I8, 110I8, 118I8), compile.named @ 16 (97I8, 102I8, 102I8, 105I8, 110I8, 101I8, 46I8, 108I8, 111I8, 119I8, 101I8, 114I8, 95I8, 102I8, 111I8, 114I8), compile.null, compile.lam_spec, compile.phases @ 4 ff (compile.scalarize, compile.phases @ 2 tt (compile.beta_red, compile.eta_conv), compile.named @ 7 (109I8, 101I8, 109I8, 46I8, 115I8, 101I8, 111I8), compile.static_arg_opt), compile.dispatch_normalize, compile.ret_wrap, compile.named @ 14 (109I8, 101I8, 109I8, 46I8, 114I8, 101I8, 109I8, 101I8, 109I8, 95I8, 114I8, 101I8, 112I8, 108I8), compile.named @ 21 (109I8, 101I8, 109I8, 46I8, 97I8, 108I8, 108I8, 111I8, 99I8, 50I8, 109I8, 97I8, 108I8, 108I8, 111I8, 99I8, 95I8, 114I8, 101I8, 112I8, 108I8), compile.named @ 21 (114I8, 101I8, 102I8, 108I8, 121I8, 46I8, 114I8, 101I8, 109I8, 111I8, 118I8, 101I8, 95I8, 100I8, 98I8, 103I8, 95I8, 114I8, 101I8, 112I8, 108I8), compile.named @ 26 (103I8, 112I8, 117I8, 46I8, 99I8, 104I8, 101I8, 99I8, 107I8, 95I8, 97I8, 100I8, 100I8, 114I8, 95I8, 115I8, 112I8, 97I8, 99I8, 101I8, 115I8, 95I8, 114I8, 101I8, 112I8, 108I8), compile.named @ 15 (114I8, 117I8, 110I8, 116I8, 105I8, 109I8, 101I8, 46I8, 108I8, 108I8, 95I8, 101I8, 109I8, 105I8, 116I8));
+
+lam _1 (x: math.F (23, 8)): Bool =
+    math.cmp.Ugle 0 @ (23, 8) ‹2; x›;
+
+lam _2 (x_1: math.F (23, 8)): Bool =
+    math.cmp.uglE 0 @ (23, 8) (0:(math.F (23, 8)), x_1);
+
+lam _3 (_4: math.F (23, 8)): Bool =
+    math.cmp.uglE 0 @ (23, 8) (4286578688:(math.F (23, 8)), _4);
+
+lam _5 (x_2: math.F (23, 8)): Bool =
+    math.cmp.Ugle 0 @ (23, 8) ‹2; x_2›;
+
+lam _6 (x_3: math.F (23, 8)): Bool =
+    math.cmp.uglE 0 @ (23, 8) (0:(math.F (23, 8)), x_3);
+
+lam _7 (x_4: math.F (23, 8)): math.F (23, 8) =
+    let _8 = math.rt.sq 0 @ (23, 8) x_4;
+    math.arith.div 0 @ (23, 8) (1065353216:(math.F (23, 8)), _8);
+
+lam _9 (x_5: Nat): math.F (23, 8) =
+    let _10 = core.bitcast @ Nat I64 x_5;
+    math.conv.u2f @ 0 (23, 8) _10;
+
+extern con mimir_graph_0aca87149c1e580c (l_q_: tensor.Tensor 4 (8, 8, 32, 64) (math.F (23, 8)), l_k_: tensor.Tensor 4 (8, 8, 32, 64) (math.F (23, 8)), l_v_: tensor.Tensor 4 (8, 8, 32, 64) (math.F (23, 8)), _11: Cn tensor.Tensor 4 (8, 8, 32, 64) (math.F (23, 8))) as _12@(tt) =
+    let mul = torch.binary.mul_scalar ((math.F (23, 8), 0:(math.F (23, 8)), math.arith.add 16 @ (23, 8), math.arith.mul 16 @ (23, 8)), math.arith.sub 0 @ (23, 8), math.arith.div 0 @ (23, 8), math.extrema.IM 0 @ (23, 8), math.extrema.Im 0 @ (23, 8), math.cmp.uglE 0 @ (23, 8), math.cmp.uGLe 0 @ (23, 8), math.cmp.ugLe 0 @ (23, 8), math.cmp.ugLE 0 @ (23, 8), math.cmp.uGle 0 @ (23, 8), math.cmp.uGlE 0 @ (23, 8), _1, _2) @ (4, (8, 8, 32, 64)) (l_q_, 1052050675:(math.F (23, 8)));
+    let expand = torch.shape.expand @ (math.F (23, 8), 4, 4) ‹2; (8, 8, 32, 64)› (mul, (0₄, 1₄, 2₄, 3₄));
+    let view = torch.shape.reshape @ (math.F (23, 8), 4, 3) ((8, 8, 32, 64), (64, 32, 64)) expand;
+    let transpose = torch.shape.transpose_int @ (math.F (23, 8), 4, (8, 8, 32, 64)) (l_k_, 2I64, 3I64);
+    let mul_1 = torch.binary.mul_scalar ((math.F (23, 8), 0:(math.F (23, 8)), math.arith.add 16 @ (23, 8), math.arith.mul 16 @ (23, 8)), math.arith.sub 0 @ (23, 8), math.arith.div 0 @ (23, 8), math.extrema.IM 0 @ (23, 8), math.extrema.Im 0 @ (23, 8), math.cmp.uglE 0 @ (23, 8), math.cmp.uGLe 0 @ (23, 8), math.cmp.ugLe 0 @ (23, 8), math.cmp.ugLE 0 @ (23, 8), math.cmp.uGle 0 @ (23, 8), math.cmp.uGlE 0 @ (23, 8), _1, _2) @ (4, (8, 8, 64, 32)) (transpose, 1052050675:(math.F (23, 8)));
+    let expand_1 = torch.shape.expand @ (math.F (23, 8), 4, 4) ‹2; (8, 8, 64, 32)› (mul_1, (0₄, 1₄, 2₄, 3₄));
+    let view_1 = torch.shape.reshape @ (math.F (23, 8), 4, 3) ((8, 8, 64, 32), (64, 64, 32)) expand_1;
+    let bmm = torch.linalg.bmm ((math.F (23, 8), 0:(math.F (23, 8)), math.arith.add 16 @ (23, 8), math.arith.mul 16 @ (23, 8)), math.arith.sub 0 @ (23, 8), math.arith.div 0 @ (23, 8), math.extrema.IM 0 @ (23, 8), math.extrema.Im 0 @ (23, 8), math.cmp.uglE 0 @ (23, 8), math.cmp.uGLe 0 @ (23, 8), math.cmp.ugLe 0 @ (23, 8), math.cmp.ugLE 0 @ (23, 8), math.cmp.uGle 0 @ (23, 8), math.cmp.uGlE 0 @ (23, 8), _1, _2) @ (64, 32, 64, 32) (view, view_1);
+    let view_2 = torch.shape.reshape @ (math.F (23, 8), 3, 4) ((64, 32, 32), (8, 8, 32, 32)) bmm;
+    let eq = tensor.unary @ (math.F (23, 8), Bool) _3 @ (4, (8, 8, 32, 32)) view_2;
+    let _13 = torch.reduction.all_dims @ (4, 1, (8, 8, 32, 32)) 3I64 eq;
+    let all_1 = torch.shape.reshape @ (Bool, 3, 4) ((8, 8, 32), (8, 8, 32, 1)) _13;
+    let _14 = torch.shape.expand @ (Bool, 4, 4) ((8, 8, 32, 1), (8, 8, 32, 32)) (all_1, (0₄, 1₄, 2₄, 3₄));
+    let _softmax = torch.normalization.softmax (((math.F (23, 8), 0:(math.F (23, 8)), math.arith.add 16 @ (23, 8), math.arith.mul 16 @ (23, 8)), math.arith.sub 0 @ (23, 8), math.arith.div 0 @ (23, 8), math.extrema.IM 0 @ (23, 8), math.extrema.Im 0 @ (23, 8), math.cmp.uglE 0 @ (23, 8), math.cmp.uGLe 0 @ (23, 8), math.cmp.ugLe 0 @ (23, 8), math.cmp.ugLE 0 @ (23, 8), math.cmp.uGle 0 @ (23, 8), math.cmp.uGlE 0 @ (23, 8), _5, _6), 4286578688:(math.F (23, 8)), math.exp.lbb 0 @ (23, 8), math.exp.Lbb 0 @ (23, 8), math.tri.aHFf 0 @ (23, 8), math.er.f 0 @ (23, 8), math.rt.sq 0 @ (23, 8), _7, math.tri.ahff 0 @ (23, 8), math.tri.ahfF 0 @ (23, 8), _9, math.pow 0 @ (23, 8)) @ (4, (8, 8, 32, 32)) (3I64, ff) view_2;
+    let where_1 = torch.pointwise.where_ @ (math.F (23, 8), 4, (8, 8, 32, 32)) (_14, torch.creation.full @ (math.F (23, 8), 4) ((8, 8, 32, 32), 0:(math.F (23, 8))), _softmax);
+    let expand_2 = torch.shape.expand @ (math.F (23, 8), 4, 4) ‹2; (8, 8, 32, 32)› (where_1, (0₄, 1₄, 2₄, 3₄));
+    let view_3 = torch.shape.reshape @ (math.F (23, 8), 4, 3) ((8, 8, 32, 32), (64, 32, 32)) expand_2;
+    let expand_3 = torch.shape.expand @ (math.F (23, 8), 4, 4) ‹2; (8, 8, 32, 64)› (l_v_, (0₄, 1₄, 2₄, 3₄));
+    let view_4 = torch.shape.reshape @ (math.F (23, 8), 4, 3) ((8, 8, 32, 64), (64, 32, 64)) expand_3;
+    let bmm_1 = torch.linalg.bmm ((math.F (23, 8), 0:(math.F (23, 8)), math.arith.add 16 @ (23, 8), math.arith.mul 16 @ (23, 8)), math.arith.sub 0 @ (23, 8), math.arith.div 0 @ (23, 8), math.extrema.IM 0 @ (23, 8), math.extrema.Im 0 @ (23, 8), math.cmp.uglE 0 @ (23, 8), math.cmp.uGLe 0 @ (23, 8), math.cmp.ugLe 0 @ (23, 8), math.cmp.ugLE 0 @ (23, 8), math.cmp.uGle 0 @ (23, 8), math.cmp.uGlE 0 @ (23, 8), _1, _2) @ (64, 32, 32, 64) (view_3, view_4);
+    let view_5 = torch.shape.reshape @ (math.F (23, 8), 3, 4) ((64, 32, 64), (8, 8, 32, 64)) bmm_1;
+    let permute = torch.shape.permute @ (math.F (23, 8), 4, (8, 8, 32, 64)) (view_5, (2₄, 0₄, 1₄, 3₄));
+    let clone = torch.creation.clone @ (math.F (23, 8), 4, (32, 8, 8, 64)) permute;
+    let permute_1 = torch.shape.permute @ (math.F (23, 8), 4, (32, 8, 8, 64)) (clone, (1₄, 2₄, 0₄, 3₄));
+    let clone_default = torch.creation.clone @ (math.F (23, 8), 4, (8, 8, 32, 64)) permute_1;
+    _11 clone_default;

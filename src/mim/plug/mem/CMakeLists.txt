@@ -9,6 +9,7 @@ add_mim_plugin(mem
         phase/free_locals.cpp
         phase/heap2stack.cpp
         phase/ilp_instance.cpp
+        phase/late_allocs.cpp
         phase/rechain.cpp
         phase/seo.cpp
 )

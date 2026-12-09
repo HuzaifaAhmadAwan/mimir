@@ -61,10 +61,14 @@ extern lam _default_compile (): compile.Phase =
         // buffer
         compile.named "buffer.lower_ptr",
 
+
+        //heuristics for memory ops
+        mem.late_allocs,
+
+
         // ilp
         mem.apply_schedule,
         mem.ilp_instance,
-
 
 
         // affine + cps

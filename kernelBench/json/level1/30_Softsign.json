@@ -1,0 +1,10 @@
+{
+  "function": "mimir_graph_4fdfb3d293e46d0d_1088485",
+  "buffers": {
+    "_1088500": {"bytes": 524288, "escapes": true}
+  },
+  "ops": [
+    {"id": "_1088500", "kind": "alloc", "bufs": ["_1088500"], "chain": 0},
+    {"id": "_1088963", "kind": "call", "bufs": ["_1088500"], "writes": 1, "chain": 1, "outside": "R"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "function": "mimir_graph_dfdc5587ab1aea9a_1089386",
+  "buffers": {
+    "_1089401": {"bytes": 786432, "escapes": true},
+    "_1089412": {"bytes": 786432, "escapes": false}
+  },
+  "ops": [
+    {"id": "_1089401", "kind": "alloc", "bufs": ["_1089401"], "chain": 0},
+    {"id": "_1089412", "kind": "alloc", "bufs": ["_1089412"], "chain": 1},
+    {"id": "_1090422", "kind": "call", "bufs": ["_1089412"], "writes": 1, "temp": 192, "chain": 2, "outside": "R"},
+    {"id": "_1090795", "kind": "call", "bufs": ["_1089401", "_1089412"], "writes": 1, "uses": ["_1090422"], "chain": 3}
+  ]
+}

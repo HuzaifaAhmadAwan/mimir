@@ -1,0 +1,17 @@
+{
+  "function": "mimir_graph_c864f4b8dbb99d8a_1088682",
+  "buffers": {
+    "_1088698": {"bytes": 4194304, "escapes": false},
+    "_1089164": {"bytes": 128, "escapes": false},
+    "_1089526": {"bytes": 8, "escapes": false}
+  },
+  "ops": [
+    {"id": "_1088698", "kind": "alloc", "bufs": ["_1088698"], "chain": 0},
+    {"id": "_1089155", "kind": "call", "bufs": ["_1088698"], "writes": 1, "chain": 1, "outside": "R"},
+    {"id": "_1089164", "kind": "alloc", "bufs": ["_1089164"], "chain": 2},
+    {"id": "_1089519", "kind": "call", "bufs": ["_1089164", "_1088698"], "writes": 1, "uses": ["_1089155"], "chain": 3},
+    {"id": "_1089526", "kind": "alloc", "bufs": ["_1089526"], "chain": 4},
+    {"id": "_1089736", "kind": "call", "bufs": ["_1089526", "_1089164"], "writes": 1, "uses": ["_1089519"], "chain": 5},
+    {"id": "_1089742", "kind": "read", "bufs": ["_1089526"], "uses": ["_1089736"], "chain": 6}
+  ]
+}

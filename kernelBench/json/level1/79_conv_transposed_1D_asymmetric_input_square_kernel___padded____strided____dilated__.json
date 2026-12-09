@@ -1,0 +1,34 @@
+{
+  "function": "mimir_graph_58da5bba0abf84f6_1088866",
+  "buffers": {
+    "_1088881": {"bytes": 4194560, "escapes": true},
+    "_1088883": {"bytes": 4194560, "escapes": false},
+    "_1088893": {"bytes": 4195584, "escapes": false},
+    "_1088903": {"bytes": 4194048, "escapes": false},
+    "_1088913": {"bytes": 4194304, "escapes": false},
+    "_1088918": {"bytes": 2097152, "escapes": false},
+    "_1088920": {"bytes": 2097152, "escapes": false},
+    "_1090646": {"bytes": 768, "escapes": false},
+    "_1090648": {"bytes": 768, "escapes": false}
+  },
+  "ops": [
+    {"id": "_1088881", "kind": "alloc", "bufs": ["_1088881"], "chain": 0},
+    {"id": "_1088883", "kind": "alloc", "bufs": ["_1088883"], "chain": 1},
+    {"id": "_1088893", "kind": "alloc", "bufs": ["_1088893"], "chain": 2},
+    {"id": "_1088903", "kind": "alloc", "bufs": ["_1088903"], "chain": 3},
+    {"id": "_1088913", "kind": "alloc", "bufs": ["_1088913"], "chain": 4},
+    {"id": "_1088918", "kind": "alloc", "bufs": ["_1088918"], "chain": 5},
+    {"id": "_1088920", "kind": "alloc", "bufs": ["_1088920"], "chain": 6},
+    {"id": "_1089512", "kind": "call", "bufs": ["_1088920"], "writes": 1, "chain": 7, "outside": "R"},
+    {"id": "_1089866", "kind": "call", "bufs": ["_1088918", "_1088920"], "writes": 1, "uses": ["_1089512"], "chain": 8},
+    {"id": "_1090106", "kind": "call", "bufs": ["_1088913", "_1088918"], "writes": 1, "uses": ["_1089866"], "chain": 9},
+    {"id": "_1090446", "kind": "call", "bufs": ["_1088903", "_1088913"], "writes": 1, "uses": ["_1090106"], "chain": 10},
+    {"id": "_1090641", "kind": "call", "bufs": ["_1088893", "_1088903"], "writes": 1, "uses": ["_1090446"], "chain": 11},
+    {"id": "_1090646", "kind": "alloc", "bufs": ["_1090646"], "chain": 12},
+    {"id": "_1090648", "kind": "alloc", "bufs": ["_1090648"], "chain": 13},
+    {"id": "_1091017", "kind": "call", "bufs": ["_1090648"], "writes": 1, "chain": 14, "outside": "R"},
+    {"id": "_1091258", "kind": "call", "bufs": ["_1090646", "_1090648"], "writes": 1, "uses": ["_1091017"], "chain": 15},
+    {"id": "_1092056", "kind": "call", "bufs": ["_1088883", "_1088893", "_1090646"], "writes": 1, "uses": ["_1090641", "_1091258"], "chain": 16},
+    {"id": "_1092341", "kind": "call", "bufs": ["_1088881", "_1088883"], "writes": 1, "uses": ["_1092056"], "chain": 17}
+  ]
+}

@@ -1,0 +1,43 @@
+ILP memory scheduling: benchmark results
+
+===== vgg16 (lit/tensor/vgg16.mim, function vgg16) =====
+Instance:            86 ops (43 alloc, 43 call), 43 buffers, 1285185120 B (1225.65 MiB) in total, 85 dependency edges
+Upper bound:         1285186016 B (1225.65 MiB)
+Baseline model peak: 1285185120 B (1225.65 MiB)   (program order = Upper bound)
+ILP model peak:      259206016 B (247.20 MiB)   (-79.8%)
+late_alloc peak:     259206016 B (247.20 MiB)   (-79.8%) -> optimal
+Lower bound:         259206016 B (247.20 MiB)   (schedule is optimal)
+Program result:      exit 0 / 0; baseline: hash = c4ad0fe80278d8ac, sum = 461.722433, out[0] = 2.24167585, out[9999] = 2.88552785
+                                 schedule: hash = c4ad0fe80278d8ac, sum = 461.722433, out[0] = 2.24167585, out[9999] = 2.88552785
+
+===== hlo (lit/tensor/hlo.mim, function main_hlo) =====
+Instance:            74 ops (12 read, 31 alloc, 1 write, 30 call), 31 buffers, 26035796 B (24.83 MiB) in total, 86 dependency edges
+Upper bound:         26039892 B (24.83 MiB)
+Baseline model peak: 15208448 B (14.50 MiB)   (program order)
+ILP model peak:      12582912 B (12.00 MiB)   (-17.3%)
+late_alloc peak:     14159872 B (13.50 MiB) (-6.9%)
+Lower bound:         12582912 B (12.00 MiB)   (schedule is optimal)
+Program result:      exit 0 / 0; baseline: got=-2.29291618e-06 ref=-2.29290913e-06 diff=7.05e-12 scale=2.78e-06
+                                            g0=6.75208867e-09
+                                            g1=1.39698386e-07
+                                            g2=-1.86264515e-09
+                                            g3=8.12649645e-08
+                                            g4=1.62981451e-08
+                                            g5=-2.53506005e-06
+                                 schedule: got=-2.29477882e-06 ref=-2.29290913e-06 diff=1.87e-09 scale=2.78e-06
+                                            g0=6.75208867e-09
+                                            g1=1.39698386e-07
+                                            g2=-1.86264515e-09
+                                            g3=8.12649645e-08
+                                            g4=1.62981451e-08
+                                            g5=-2.53506005e-06
+
+===== lin_reg (lit/ml/lin_reg.mim, function linreg) =====
+Instance:            70 ops (17 alloc, 5 call, 24 read, 24 write), 17 buffers, 960 B (0.00 MiB) in total, 133 dependency edges
+Upper bound:         960 B (0.00 MiB)
+Baseline model peak: 768 B (0.00 MiB)   (program order)
+ILP model peak:      120 B (0.00 MiB)   (-84.4%)
+late_alloc peak:     120 B (0.00 MiB)   (-84.4%) -> optimal
+Lower bound:         120 B (0.00 MiB)   (schedule is optimal)
+Program result:      exit 0 / 0; baseline:  beta=27,-22,6
+                                 scheduled: beta=27,-22,6
