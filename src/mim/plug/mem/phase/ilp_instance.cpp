@@ -291,8 +291,7 @@ void ILPInstance::emit(Lam* lam, const EscapeAnalysis::Chain& chain, bool severa
         for (auto& op : ops | std::views::take(ops.size() - 1))
             if (!std::ranges::contains(ops.back().uses, op.def)) ops.back().uses.push_back(op.def);
 
-    std::println(std::cerr, "Function {}: {} mem ops", lam->unique_name(), chain.ops.size(),
-                 ops.size());
+    std::println(std::cerr, "Function {}: {} mem ops", lam->unique_name(), chain.ops.size());
     for (const auto& op : ops)
         std::println(std::cerr, "    {:<5}  {}  bufs=[{}]{}{}{}", op.kind, op.def->unique_name(),
                      fe::Join(names(op.bufs), ","),

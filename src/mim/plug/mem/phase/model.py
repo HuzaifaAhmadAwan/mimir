@@ -200,14 +200,48 @@ def windows(ops, deps):
     return asap, alap, preds, succs
 
 
+def alloc_hosts(inst, deps):
+    """Map each alloc that needs no step of its own to the user it runs right in front of.
+
+    That is the user of its buffer that runs before everything else depending on the alloc, if there is one.
+    """
+    order, _, succs = topological([op["id"] for op in inst["ops"]], deps)
+    after = {}  # op -> everything that has to run after it
+    for o in reversed(order):
+        after[o] = set(succs[o]).union(*(after[s] for s in succs[o]))
+    users = users_of(inst)
+    hosts = {}
+    for b, a in alloc_of(inst).items():
+        first = [u for u in succs[a] if succs[a] <= after[u] | {u}]
+        if first and first[0] in users[b]:
+            hosts[a] = first[0]
+    return hosts
+
+
+def schedule_of(inst, C, info):
+    """The solved order of all ops: every scheduled op with the allocs it hosts right in front of it."""
+    hosted = {}
+    for op in inst["ops"]:
+        if op["id"] in info["host"]:
+            hosted.setdefault(info["host"][op["id"]], []).append(op["id"])
+    schedule = []
+    for s in range(info["n"]):
+        o = next(o for o in info["ops"] if C[o, s].X > 0.5)
+        schedule += hosted.get(o, []) + [o]
+    return schedule
+
+
 def build(inst, deps, fixed_order=None, prune=True):
-    ops = [op["id"] for op in inst["ops"]]
+    host = {} if fixed_order is not None else alloc_hosts(inst, deps)
+    deps = {(host.get(u, u), host.get(v, v)) for u, v in deps}
+    deps = {(u, v) for u, v in deps if u != v}
+    ops = [op["id"] for op in inst["ops"] if op["id"] not in host]
     bufs = list(inst["buffers"])
     n = len(ops)
     S = range(n)
     size = {b: inst["buffers"][b]["bytes"] for b in bufs}
     esc = {b: inst["buffers"][b]["escapes"] for b in bufs}
-    src = alloc_of(inst)
+    src = {b: host.get(a, a) for b, a in alloc_of(inst).items()}
     users = users_of(inst)
 
     # A virtual buffer for each call's temporary memory, live only during that call.
@@ -215,7 +249,7 @@ def build(inst, deps, fixed_order=None, prune=True):
     for tb, (o, nbytes) in temps.items():
         bufs.append(tb)
         size[tb], esc[tb], src[tb], users[tb] = nbytes, False, o, [o]
-    cons = {b: [u for u in users[b] if u != src[b]] for b in bufs}
+    cons = {b: [u for u in users[b] if host.get(u, u) != src[b]] for b in bufs}
 
     for b in bufs:
         if b not in src:
@@ -292,10 +326,26 @@ def build(inst, deps, fixed_order=None, prune=True):
     peak.LB = max((sum(size[b] for b in set(op["bufs"])) + size.get(temp_name(op["id"]), 0) for op in inst["ops"]),
                     default=0)
 
+    # Start from the program order, i.e. late allocation: the solver never returns anything worse,
+    # and where that already meets the lower bound it has nothing left to do.
+    if fixed_order is None:
+        at = {o: s for s, o in enumerate(ops)}
+        row = [0] * n
+        for b in bufs:
+            last = n - 1 if esc[b] else max([at[c] for c in cons[b]], default=at[src[b]])
+            for s in S:
+                P[b, s].Start = int(at[src[b]] < s <= last)
+            for s in range(at[src[b]], last + 1):
+                row[s] += size[b]
+        for o in ops:
+            for s in S:
+                C[o, s].Start = int(at[o] == s)
+        peak.Start = max(row, default=0)
+
     # (9)
     m.setObjective(peak, GRB.MINIMIZE)
 
-    info = dict(ops=ops, n=n, size=size, temps=temps)
+    info = dict(ops=ops, n=n, size=size, temps=temps, host=host)
     return m, C, P, peak, info
 
 
@@ -322,9 +372,8 @@ def solve_and_report(inst, m, C, P, peak, info, verbose=True):
         print(f"No optimal solution found, Gurobi status: {m.Status}")
         return None
 
-    ops, n, size = (info[k] for k in ("ops", "n", "size"))
-    S = range(n)
-    schedule = [next((o for o in ops if C[o, s].X > 0.5), "?") for s in S]
+    size = info["size"]
+    schedule = schedule_of(inst, C, info)
     rows = occupancy(inst, schedule)
     rows = [lv + [temp_name(o)] if temp_name(o) in info["temps"] else lv for o, lv in zip(schedule, rows)]
     row_sum = [sum(size[b] for b in lv) for lv in rows]

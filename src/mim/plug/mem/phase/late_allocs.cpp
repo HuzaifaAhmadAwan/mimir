@@ -10,6 +10,7 @@ bool LateAllocs::analyze() {
 
     size_t moved = 0;
     for (const auto& [lam, chain] : escape_.chains()) {
+        if (std::ranges::none_of(chain.ops, EscapeAnalysis::allocates)) continue; // nothing to move
         auto own   = DefSet(chain.ops.begin(), chain.ops.end());
         auto first = DefMap<const App*>(); // allocation -> the first op (or the tail) that uses its pointer
         auto visit = [&](const App* op) {
